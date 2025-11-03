@@ -64,7 +64,29 @@ def raise_200_for_OPTIONS(request):
 
 
 def redirect_to_base_url(website, request):
-    website.canonicalize_base_url(request)
+    """TODO: Implement this function"""
+    if not hasattr(website, 'base_url') or not website.base_url:
+        return
+    
+    # Parse the base URL to get the canonical scheme and host
+    import urllib.parse
+    parsed_base = urllib.parse.urlparse(website.base_url)
+    canonical_scheme = parsed_base.scheme
+    canonical_host = parsed_base.netloc
+    
+    # Get the current request's scheme and host
+    current_scheme = 'https' if request.is_secure() else 'http'
+    current_host = request.headers.get(b'Host', b'').decode('ascii', 'replace')
+    
+    # Check if we need to redirect
+    if (canonical_scheme and canonical_scheme != current_scheme) or \
+       (canonical_host and canonical_host != current_host):
+        # Construct the redirect URL
+        redirect_url = f"{canonical_scheme}://{canonical_host}{request.line.uri.path.decoded}"
+        if request.qs.decoded:
+            redirect_url += f"?{request.qs.decoded}"
+        
+        raise Redirect(redirect_url)
 
 
 @_import_from('aspen.request_processor.algorithm')
