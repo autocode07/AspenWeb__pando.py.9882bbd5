@@ -244,5 +244,5 @@ def log_result_of_request(website, request=None, dispatch_result=None, response=
 
     # INFO when code < 400, WARNING when < 500, ERROR when < 600, CRITICAL when
     # we don't have a response code
-    level = max((getattr(response, 'code', 600) - 100) // 100 * 10, 20)
+    level = max((getattr(response, 'code', 600) - 99) // 100 * 10, 20)
     _log("%-36s %s" % (status, msg), level=level)
