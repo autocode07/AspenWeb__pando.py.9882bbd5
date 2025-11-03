@@ -111,9 +111,6 @@ class Response(Exception):
     def _status_text(self):
         return "%d %s" % (self.code, self._status())
 
-    def _status(self):
-        return status_strings.get(self.code, 'Unknown HTTP status')
-
     def _to_http(self, version):
         """Given a version string like 1.1, return an HTTP message (bytestring).
         """
