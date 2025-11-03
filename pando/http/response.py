@@ -52,18 +52,10 @@ class Response(Exception):
         to specify a body without headers, than a header without a body.
 
         """
-        if not isinstance(code, int):
-            raise TypeError("'code' must be an integer")
-        elif not isinstance(body, (bytes, text_type)) and not hasattr(body, '__iter__'):
-            raise TypeError("'body' must be a string or iterable of strings")
-        elif headers is not None and not isinstance(headers, (dict, list)):
-            raise TypeError("'headers' must be a dictionary or a list of " +
-                            "2-tuples")
-
         Exception.__init__(self)
         self.code = code
         self.body = body
-        self.headers = Headers(headers)
+        self.headers = Headers(headers) if headers is not None else Headers()
 
     def to_wsgi(self, environ, start_response, charset):
         wsgi_status = str(self._status_text())
