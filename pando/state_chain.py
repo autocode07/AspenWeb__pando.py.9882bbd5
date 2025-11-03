@@ -195,12 +195,12 @@ def delegate_error_to_simplate(website, state, response, request=None, resource=
 
 def log_traceback_for_exception(website, exception):
     if isinstance(exception, Response):
+        response = Response(500)
+    else:
         response = exception
         response.set_whence_raised()
         if response.code < 500:
             return {'response': response, 'exception': None}
-    else:
-        response = Response(500)
     tb = traceback.format_exc()
     _log_dammit(tb)
     if website.show_tracebacks:
