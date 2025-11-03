@@ -63,7 +63,6 @@ class Response(Exception):
         Exception.__init__(self)
         self.code = code
         self.body = body
-        self.headers = Headers(headers)
 
     def to_wsgi(self, environ, start_response, charset):
         wsgi_status = str(self._status_text())
